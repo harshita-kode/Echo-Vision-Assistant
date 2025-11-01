@@ -26,14 +26,40 @@ Windows PowerShell:
 cd "c:\Users\harsh\OneDrive\Desktop\prototype"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-# AI Vision Assistant — README
+# AI Vision Assistant — Quick Start (Windows)
 
-This repository contains a simple AI-powered vision assistant that captures webcam frames and produces spoken scene descriptions. It has two parts:
+Quick answers
+- Frontend: run `npm install` in `frontend` (this installs everything listed in package.json).
+- Backend: run `pip install -r requirements.txt` (use a virtual environment).
 
-- `obj_caption_api.py` — Python/FastAPI backend that runs a BLIP image-captioning model and exposes a `/caption` endpoint.
-- `frontend/` — React + Vite frontend that captures webcam frames, sends them to the backend, and speaks the returned captions.
+Commands (PowerShell)
 
-This README explains how to set up and run the project on Windows or Linux, what dependencies are required, and helpful troubleshooting tips.
+1) Open PowerShell and go to your project folder:
+
+```powershell
+cd <path-to-project>
+```
+
+2) Backend (one-time setup + run):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn obj_caption_api:app --host 127.0.0.1 --port 8000 --reload
+```
+
+3) Frontend (in a new PowerShell window):
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the frontend URL shown by Vite (usually `http://localhost:5173`). The backend runs at `http://127.0.0.1:8000`.
+
+That's it — these are the only commands you need to run the project locally on Windows.
 
 ---
 
@@ -50,120 +76,67 @@ This README explains how to set up and run the project on Windows or Linux, what
 
 Windows PowerShell:
 
+## Windows — Quick start (simple)
+
+Follow these steps on Windows (PowerShell). These are the minimal commands to get the project running locally.
+
+1) Open PowerShell and go to the project folder (replace <path-to-project> with where you cloned the repo)
+
 ```powershell
-cd "c:\Users\harsh\OneDrive\Desktop\prototype"
+cd "<path-to-project>"
+```
+
+2) Backend: create & activate virtual environment
+
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Linux / macOS:
-
-```bash
-cd /path/to/prototype
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-2. Install dependencies
-
-For most users (CPU-only), run:
+3) Backend: install Python dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-3. Important: PyTorch (torch) install note
+Note: If you plan to use GPU acceleration, install the correct `torch` wheel for your CUDA version using instructions from https://pytorch.org/get-started/locally/ before running the app.
 
-`torch` is platform-specific. If you want CUDA (GPU) support, use the official install command from https://pytorch.org/get-started/locally/ and choose the correct CUDA version.
-
-Example (Linux GPU):
-
-```bash
-# Example - choose appropriate command from PyTorch website
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-```
-
-If you don't need GPU, the simple `pip install -r requirements.txt` will install CPU builds (may be slower).
-
-4. Start the backend server
+4) Backend: start the API server
 
 ```powershell
-# From repository root
-.\.venv\Scripts\python.exe -m uvicorn obj_caption_api:app --host 0.0.0.0 --port 8000 --reload
+.\.venv\Scripts\python.exe -m uvicorn obj_caption_api:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Replace the Python executable path with the one from your virtual environment (on macOS/Linux the venv path is `.venv/bin/python`).
+If successful, the backend will be available at `http://127.0.0.1:8000` (interactive docs at `/docs`).
 
-Open http://localhost:8000/docs to see the FastAPI interactive docs.
-
----
-
-## 2) Frontend setup (React + Vite)
-
-1. Install Node dependencies (one-time)
+5) Frontend: install Node modules and start dev server (new PowerShell window)
 
 ```powershell
 cd frontend
 npm install
-```
-
-`npm install` reads `frontend/package.json` and installs all listed packages — you don't need to install each package manually.
-
-2. Start the dev server
-
-```powershell
 npm run dev
 ```
 
-Open the address shown in the terminal (usually http://localhost:5173) to see the UI.
+Open the URL shown by the dev server (usually `http://localhost:5173`). The frontend captures your webcam and sends frames to the backend.
 
 ---
-
-## 3) How it works (end-to-end)
-
-1. The frontend captures a webcam frame using MediaDevices and draws it to a hidden `<canvas>`.
-2. The frame is posted to the backend `POST /caption` as a `multipart/form-data` file.
-3. The backend runs the BLIP model to generate a caption and returns a JSON `{ "caption": "..." }`.
 4. The frontend receives the caption and uses the browser `speechSynthesis` API to speak the caption aloud.
 
 ---
 
-## 4) Performance tips
+## Troubleshooting & tips
 
-- Use a GPU with CUDA to speed up model inference. Use the official PyTorch wheel suitable for your CUDA version.
-- Reduce model size if you need lower latency (use `Salesforce/blip-image-captioning-base` instead of larger variants). Base model is a good compromise.
-- Run server and browser on the same machine for minimal network latency.
-- Avoid large images: if needed, resize on the backend before running the model.
-
----
-
-## 5) Troubleshooting
-
-- If the backend is slow or OOMs, install a smaller model or add swap / get more RAM/GPU memory.
-- `torch` errors on install: follow the PyTorch website instructions for your OS and CUDA version.
-- Webcam not accessible in browser: make sure to allow camera permission and that no other app is blocking it.
-- CORS issues: If frontend runs on a different origin, update `obj_caption_api.py` CORS allow_origins to include that origin (e.g., `http://localhost:5173`).
+- If the backend is slow or runs out of memory (OOM), try using a smaller model or run on a machine with more RAM/GPU memory.
+- If `pip install` fails for `torch`, follow the install instructions at https://pytorch.org/get-started/locally/ and install the wheel that matches your system and CUDA version.
+- If the browser cannot access the webcam, ensure you grant camera permission and close other apps that might be using the camera.
+- If the frontend cannot reach the backend (CORS/network), make sure the backend is running on `127.0.0.1:8000` and that `obj_caption_api.py` allows connections from `http://localhost:5173` if needed.
 
 ---
 
-## 6) GitHub publishing notes
+## GitHub / repository notes
 
-1. A `.gitignore` has been added at the repository root to ignore things like the virtual environment and `node_modules`.
-
-Example `.gitignore` entries (created):
-
-```
-.venv/
-node_modules/
-__pycache__/
-*.pyc
-dist/
-.env
-.pth
-frontend/node_modules/
-```
-
-2. Commit and push:
+- A `.gitignore` has been added to exclude virtual environments, `node_modules`, caches, and editor settings. Customize it before publishing if you want to include/exclude additional files.
+- Commit and push as usual:
 
 ```bash
 git init
@@ -174,37 +147,5 @@ git remote add origin <your-github-url>
 git push -u origin main
 ```
 
----
-
-## 7) Notes & next steps
-
-- If you want better accuracy and faster latency, consider using a GPU and switching to an optimized runtime (ONNX, TorchScript) or a smaller detection model like YOLOv8 for object detection combined with a lightweight captioning approach.
-- If you want me to create a `requirements.txt` with more tightly pinned versions, add CI, or include a small GitHub Actions workflow, I can add those next.
-
----
-
-## 8) Pinned dependencies & repository hygiene (added)
-
-I added a pinned `requirements.txt` (recommended for reproducible installs) and a `.gitignore` to keep the repo clean. The pinned packages are included in `requirements.txt` at the project root. Note that `torch` is platform-specific — if you need CUDA support, install the appropriate PyTorch wheel from https://pytorch.org/get-started/locally/ instead of the generic `pip install`.
-
-Sample instructions to use the pinned file (Windows PowerShell):
-
-```powershell
-# From repository root (activate your venv first)
-pip install -r requirements.txt
-```
-
-`.gitignore` (created) contains common entries to ignore virtual environments, `node_modules`, model/cache directories, and editor settings. You can customize it if needed.
-
-## 9) Commit & publish to GitHub (recommended steps)
-
-```bash
-git init
-git add .
-git commit -m "Initial commit - AI Vision Assistant (pinned deps, gitignore)"
-git branch -M main
-git remote add origin <your-github-url>
-git push -u origin main
-```
-
-If you'd like, I can also create a small GitHub Actions workflow to check installation or run linting on pull requests.
+If you want, I can create a small GitHub Actions workflow to run a quick install check on push.
+2. The frame is posted to the backend `POST /caption` as a `multipart/form-data` file.
