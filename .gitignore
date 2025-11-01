@@ -1,0 +1,40 @@
+# Python
+.venv/
+env/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# Model caches (Hugging Face, torch)
+/.cache/huggingface/
+transformers_cache/
+torch_cache/
+
+# Frontend build
+frontend/dist/
