@@ -98,3 +98,9 @@ def test_clean_caption(raw, expected):
 def test_strip_prompt():
     assert strip_prompt("a picture of a red bus", "a picture of") == "a red bus"
     assert strip_prompt("a red bus", "a picture of") == "a red bus"
+
+def test_serves_web_app(client):
+    res = client.get("/")
+    assert res.status_code == 200
+    assert "Echo Vision" in res.text
+    assert client.get("/app.js").status_code == 200

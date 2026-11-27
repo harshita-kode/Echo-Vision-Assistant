@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Echo Vision</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>Echo Vision</h1>
+        <p>Point your camera and hear what's in front of you.</p>
+      </header>
+
+      <div class="modes" role="group" aria-label="Mode">
+        <button type="button" id="mode-describe" aria-pressed="true">Describe</button>
+        <button type="button" id="mode-ask" aria-pressed="false">Ask a question</button>
+      </div>
+
+      <section class="camera" aria-label="Camera view">
+        <video id="video" muted playsinline aria-hidden="true"></video>
+        <p class="camera-error" id="camera-error" hidden></p>
+        <span class="status" id="status" hidden></span>
+      </section>
+
+      <p class="message" id="message" aria-live="off">Point your camera at something and press Describe.</p>
+
+      <button type="button" class="primary" id="describe" disabled>Describe</button>
+
+      <form class="ask" id="ask-form" hidden>
+        <label for="question">Your question</label>
+        <input id="question" placeholder="Is the door open?" maxlength="200" autocomplete="off" />
+        <button type="submit" class="primary" id="ask" disabled>Ask</button>
+      </form>
+
+      <div class="row">
+        <button type="button" id="auto" aria-pressed="false" disabled>Auto: off</button>
+        <button type="button" id="repeat">Repeat</button>
+        <button type="button" id="stop">Stop</button>
+      </div>
+
+      <details class="settings">
+        <summary>Settings</summary>
+        <div class="settings-body">
+          <button type="button" id="flip">Use front camera</button>
+          <label class="check">
+            <input type="checkbox" id="voice" checked />
+            Speak out loud (turn off if you use a screen reader)
+          </label>
+          <label class="slider">
+            <span>Speech speed: <span id="rate-value">1.0</span>×</span>
+            <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="1" />
+          </label>
+          <p class="hint">Keyboard: Space to describe, Esc to stop talking.</p>
+        </div>
+      </details>
+
+      <footer class="footer">
+        <p id="model-info"></p>
+        <a href="https://github.com/harshita-kode/Echo-Vision-Assistant">Source on GitHub</a>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

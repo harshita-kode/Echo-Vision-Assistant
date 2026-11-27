@@ -3,15 +3,18 @@ import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Annotated, Protocol
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
 from .config import settings
 
+STATIC_DIR = Path(__file__).parent / "static"
 
 class CaptionModel(Protocol):
     model_name: str
@@ -135,3 +138,7 @@ async def ask(
         model=models.answerer.model_name,
         latency_ms=round((time.perf_counter() - start) * 1000),
     )
+
+
+# Serve the web app from the same server. Mounted last so the API routes above take priority.
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
