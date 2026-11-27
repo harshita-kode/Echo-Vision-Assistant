@@ -3,15 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#f3efe6" />
     <title>Echo Vision</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="app">
-      <header class="header">
-        <h1>Echo Vision</h1>
-        <p>Point your camera and hear what's in front of you.</p>
+      <nav class="topbar">
+        <span class="wordmark">echo<em>vision.</em></span>
+        <a class="chip" href="https://github.com/harshita-kode/Echo-Vision-Assistant">
+          GitHub
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+        </a>
+      </nav>
+
+      <header class="hero">
+        <h1>Hear what's <em>in front</em> of you.</h1>
+        <p>Point your camera. Echo describes the scene out loud, or answers a question about it.</p>
+        <div class="tags" aria-hidden="true">
+          <span class="tag tag-orange">BLIP captions</span>
+          <span class="tag tag-lavender">ask anything</span>
+          <span class="tag tag-mint">speaks aloud</span>
+          <span class="tag tag-sky">no sign-up</span>
+        </div>
       </header>
 
       <div class="modes" role="group" aria-label="Mode">
@@ -20,19 +40,46 @@
       </div>
 
       <section class="camera" aria-label="Camera view">
-        <video id="video" muted playsinline aria-hidden="true"></video>
-        <p class="camera-error" id="camera-error" hidden></p>
-        <span class="status" id="status" hidden></span>
+        <div class="camera-inner">
+          <svg class="camera-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+          <video id="video" muted playsinline aria-hidden="true"></video>
+          <p class="camera-error" id="camera-error" hidden></p>
+          <span class="status" id="status" hidden></span>
+        </div>
       </section>
 
-      <p class="message" id="message" aria-live="off">Point your camera at something and press Describe.</p>
+      <section class="speech" aria-label="What Echo said">
+        <span class="speech-label" aria-hidden="true">Echo says</span>
+        <p class="message" id="message" aria-live="off">Point your camera at something and press Describe.</p>
+      </section>
 
-      <button type="button" class="primary" id="describe" disabled>Describe</button>
+      <button type="button" class="primary" id="describe" disabled>
+        <span class="primary-dot" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" />
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+            <circle cx="12" cy="12" r="1" />
+            <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+          </svg>
+        </span>
+        Describe
+      </button>
 
       <form class="ask" id="ask-form" hidden>
         <label for="question">Your question</label>
         <input id="question" placeholder="Is the door open?" maxlength="200" autocomplete="off" />
-        <button type="submit" class="primary" id="ask" disabled>Ask</button>
+        <button type="submit" class="primary" id="ask" disabled>
+          <span class="primary-dot" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+              <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" />
+            </svg>
+          </span>
+          Ask
+        </button>
       </form>
 
       <div class="row">
@@ -59,7 +106,7 @@
 
       <footer class="footer">
         <p id="model-info"></p>
-        <a href="https://github.com/harshita-kode/Echo-Vision-Assistant">Source on GitHub</a>
+        <p>Built with BLIP and FastAPI. Icons by <a href="https://lucide.dev">Lucide</a>.</p>
       </footer>
     </main>
     <script src="app.js"></script>
